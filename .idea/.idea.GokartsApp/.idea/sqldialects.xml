@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$PROJECT_DIR$/.idea/.idea.GokartsApp/.idea/queries/Query.sql" dialect="PostgreSQL" />
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/61e1fa9a-d66c-4b88-b9f4-96aef5f124db/console.sql" dialect="PostgreSQL" />
+  </component>
+</project>
