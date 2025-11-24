@@ -3,6 +3,7 @@ using GokartsApp.Config.Settings;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Serilog;
 
 namespace GokartsApp.Extensions;
 
@@ -41,6 +42,16 @@ public static class AuthExtension
                         ValidAudience = jwtSettings.Audience,
                         IssuerSigningKey =
                             new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret))
+                    };
+
+                    options.Events = new JwtBearerEvents
+                    {
+                        OnAuthenticationFailed = context =>
+                        {
+                            Log.Information("Token provided, {Token}", context.Request.Headers["Authorization"]);
+
+                            return Task.CompletedTask;
+                        }
                     };
                 }
             );

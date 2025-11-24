@@ -1,6 +1,6 @@
-namespace GokartsApp.Contracts.Queries.GetGokarts;
+namespace GokartsApp.Contracts.Queries.GetGokartsForDashboard;
 
-public class GetGokartsRequest
+public class GetGokartsForDashboardRequest
 {
     public required int Page { get; set; }
     public required int PageSize { get; set; }

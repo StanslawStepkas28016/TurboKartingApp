@@ -3,10 +3,12 @@ using GokartsApp.Application.CQRS.Commands.AddGokart;
 using GokartsApp.Application.CQRS.Commands.DeleteGokart;
 using GokartsApp.Application.CQRS.Queries.GetAvailableGokarts;
 using GokartsApp.Application.CQRS.Queries.GetGokarts;
+using GokartsApp.Application.CQRS.Queries.GetGokartsForClientUi;
 using GokartsApp.Contracts.Commands.AddGokart;
 using GokartsApp.Contracts.Commands.DeleteGokart;
-using GokartsApp.Contracts.Queries.GetAvailableGokarts;
-using GokartsApp.Contracts.Queries.GetGokarts;
+using GokartsApp.Contracts.Queries.GetAvailableGokartNumbers;
+using GokartsApp.Contracts.Queries.GetGokartsForClientUi;
+using GokartsApp.Contracts.Queries.GetGokartsForDashboard;
 using GokartsApp.Hubs;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
@@ -53,44 +55,75 @@ public class GokartsController : ControllerBase
         // Map result to response.
         AddGokartResponse response = _mapper.Map<AddGokartCommandResult, AddGokartResponse>(result);
 
+        // Send message to clients.
+        await _hubContext
+            .Clients
+            .All
+            .SendAsync("ReceiveGokartAdded", "Gokart has been added.", cancellationToken);
+
         return Ok(response);
     }
 
-    [HttpGet]
-    public async Task<IActionResult> GetGokarts(
-        [FromQuery] GetGokartsRequest getGokartsRequest,
+    [HttpGet("client-ui")]
+    public async Task<IActionResult> GetGokartsForClientUi(
+        [FromQuery] GetGokartsForClientUiRequest getGokartsForUiRequest,
         CancellationToken cancellationToken
     )
     {
         // Map to query.
-        GetGokartsQuery query = _mapper.Map<GetGokartsRequest, GetGokartsQuery>(getGokartsRequest);
+        GetGokartsForClientUiQuery query = _mapper.Map<GetGokartsForClientUiRequest, GetGokartsForClientUiQuery>
+            (getGokartsForUiRequest);
 
         // Send to mediator.
-        GetGokartsQueryResult result = await _sender.Send(query, cancellationToken);
+        GetGokartsForClientUiQueryResult result = await _sender.Send(query, cancellationToken);
 
         // Map to response.
-        GetGokartsResponse response = _mapper.Map<GetGokartsQueryResult, GetGokartsResponse>(result);
+        GetGokartsForClientUiResponse response =
+            _mapper.Map<GetGokartsForClientUiQueryResult, GetGokartsForClientUiResponse>(result);
 
         return Ok(response.GokartsPaged);
     }
 
+    [HttpGet("dashboard")]
+    public async Task<IActionResult> GetGokartsForDashboard(
+        [FromQuery] GetGokartsForDashboardRequest getGokartsForDashboardRequest,
+        CancellationToken cancellationToken
+    )
+    {
+        // Map to query.
+        GetGokartsForDashboardQuery forDashboardQuery =
+            _mapper.Map<GetGokartsForDashboardRequest, GetGokartsForDashboardQuery>
+                (getGokartsForDashboardRequest);
+
+        // Send to mediator.
+        GetGokartsForDashboardQueryResult result = await _sender.Send(forDashboardQuery, cancellationToken);
+
+        // Map to response.
+        GetGokartsForDashboardResponse forDashboardResponse =
+            _mapper.Map<GetGokartsForDashboardQueryResult, GetGokartsForDashboardResponse>(result);
+
+        return Ok(forDashboardResponse.GokartsPaged);
+    }
+
     [Authorize]
     [HttpGet("available")]
-    public async Task<IActionResult> GetAvailableGokarts(
-        [FromQuery] GetAvailableGokartsRequest getAvailableGokartsRequest,
+    public async Task<IActionResult> GetAvailableGokartNumbers(
+        [FromQuery] GetAvailableGokartNumbersRequest getAvailableGokartNumbersRequest,
         CancellationToken cancellationToken
     )
     {
         // Map to query (empty for now).
-        GetAvailableGokartsQuery query = _mapper.Map<GetAvailableGokartsRequest, GetAvailableGokartsQuery>
-            (getAvailableGokartsRequest);
+        GetAvailableGokartNumbersQuery query =
+            _mapper.Map<GetAvailableGokartNumbersRequest, GetAvailableGokartNumbersQuery>
+                (getAvailableGokartNumbersRequest);
 
         // Send to mediator.
-        GetAvailableGokartsQueryResult result = await _sender.Send(query, cancellationToken);
+        GetAvailableGokartNumbersQueryResult result = await _sender.Send(query, cancellationToken);
 
         // Map to response.
-        GetAvailableGokartsResponse response = _mapper.Map<GetAvailableGokartsQueryResult, GetAvailableGokartsResponse>
-            (result);
+        GetAvailableGokartNumbersResponse response =
+            _mapper.Map<GetAvailableGokartNumbersQueryResult, GetAvailableGokartNumbersResponse>
+                (result);
 
         return Ok(response);
     }
@@ -111,6 +144,12 @@ public class GokartsController : ControllerBase
         // Map to response.
         DeleteGokartResponse response = _mapper.Map<DeleteGokartCommandResult, DeleteGokartResponse>(result);
 
+        // Send message to clients.
+        await _hubContext
+            .Clients
+            .All
+            .SendAsync("ReceiveGokartDeleted", "Gokart has been deleted.", cancellationToken);
+        
         return Ok(response);
     }
 

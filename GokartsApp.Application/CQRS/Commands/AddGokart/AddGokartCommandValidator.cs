@@ -19,7 +19,7 @@ public class AddGokartCommandValidator : AbstractValidator<AddGokartCommand>
 
         RuleFor(exp => exp.RideTime)
             .IsInEnum()
-            .WithMessage($"Ride time must be {(int)RideTimes.HalfHour} or {(int)RideTimes.OneHour} mins.");
+            .WithMessage($"Gokart time must be {(int)RideTimes.HalfHour} or {(int)RideTimes.OneHour} mins.");
 
         RuleFor(exp => exp.AdditionalNote)
             .NotEmpty()

@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace GokartsApp.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(GokartsDbContext))]
-    [Migration("20251122095154_Initial")]
+    [Migration("20251125001749_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -62,192 +62,192 @@ namespace GokartsApp.Infrastructure.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            IdGokart = new Guid("f56bb197-e354-4441-b644-13c734616d7b"),
+                            IdGokart = new Guid("f56b6021-dc61-4406-b082-626de0209a4c"),
                             AdditionalNote = "Kid riding, attention please.",
                             HorsePower = 15,
                             IsRiding = true,
                             Number = 1,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3800),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4770),
                             RideTime = 30
                         },
                         new
                         {
-                            IdGokart = new Guid("3b400f6d-6fde-4846-b57e-991d92c8e38a"),
+                            IdGokart = new Guid("00aea2a2-af5c-46b2-9870-eab65b8eadbf"),
                             AdditionalNote = "None.",
                             HorsePower = 25,
                             IsRiding = true,
                             Number = 2,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3800),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4780),
                             RideTime = 60
                         },
                         new
                         {
-                            IdGokart = new Guid("b16c34e4-6050-4a5a-827e-cbf55a4bfda5"),
+                            IdGokart = new Guid("cc45e130-d93e-455a-b3f0-c33cc2f4924f"),
                             AdditionalNote = "None.",
                             HorsePower = 5,
                             IsRiding = true,
                             Number = 3,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3810),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4780),
                             RideTime = 60
                         },
                         new
                         {
-                            IdGokart = new Guid("8c118909-cf38-420c-a3dd-8beb3b6aaabd"),
+                            IdGokart = new Guid("30492e79-8c8c-4de6-8de2-dafd1e578bed"),
                             AdditionalNote = "None.",
                             HorsePower = 5,
                             IsRiding = true,
                             Number = 4,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3810),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4780),
                             RideTime = 30
                         },
                         new
                         {
-                            IdGokart = new Guid("76ca9c08-1deb-40fd-a1c8-684cf5cdee0f"),
+                            IdGokart = new Guid("5563e78d-0ae7-4e3b-ad4d-b360557467d7"),
                             AdditionalNote = "Experienced driver.",
                             HorsePower = 20,
                             IsRiding = true,
                             Number = 5,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3810),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4780),
                             RideTime = 60
                         },
                         new
                         {
-                            IdGokart = new Guid("c66d77a3-4b3a-4129-9eac-ec9d0f13666b"),
+                            IdGokart = new Guid("371c5b5e-3366-4de1-90c9-08a274aba5b8"),
                             AdditionalNote = "First time rider.",
                             HorsePower = 10,
                             IsRiding = true,
                             Number = 6,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3810),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4790),
                             RideTime = 30
                         },
                         new
                         {
-                            IdGokart = new Guid("0c2ed78d-964c-40b9-ab6a-9dd1f07ca9f4"),
+                            IdGokart = new Guid("49e9bb78-9097-48af-ad49-50e9fd274b31"),
                             AdditionalNote = "Racing enthusiast.",
                             HorsePower = 25,
                             IsRiding = true,
                             Number = 7,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3820),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4790),
                             RideTime = 60
                         },
                         new
                         {
-                            IdGokart = new Guid("c1ad0049-4935-4ffc-806b-fcbbb39b44bc"),
+                            IdGokart = new Guid("ef842b5e-4ea2-478d-bac1-397878b396c9"),
                             AdditionalNote = "Birthday party group.",
                             HorsePower = 15,
                             IsRiding = true,
                             Number = 8,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3820),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4790),
                             RideTime = 30
                         },
                         new
                         {
-                            IdGokart = new Guid("b3d5b729-7cc7-4dbe-ae78-487fd0ada39e"),
+                            IdGokart = new Guid("ea5827ee-0758-4509-9e80-548a7246a7bf"),
                             AdditionalNote = "Young teenager, cautious.",
                             HorsePower = 8,
                             IsRiding = true,
                             Number = 9,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3820),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4790),
                             RideTime = 30
                         },
                         new
                         {
-                            IdGokart = new Guid("d4ba8be0-e4f4-4746-a2c8-812b5d3ad483"),
+                            IdGokart = new Guid("f14827fe-b6b9-45b1-9ddc-85d34f5deebe"),
                             AdditionalNote = "None.",
                             HorsePower = 22,
                             IsRiding = true,
                             Number = 10,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3820),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4800),
                             RideTime = 60
                         },
                         new
                         {
-                            IdGokart = new Guid("df850e94-2aa9-4373-a8fa-2c18b37bfbfd"),
+                            IdGokart = new Guid("0595a74a-0393-4296-8629-068cfc10c8c7"),
                             AdditionalNote = "Corporate team building event.",
                             HorsePower = 18,
                             IsRiding = true,
                             Number = 11,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3830),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4800),
                             RideTime = 30
                         },
                         new
                         {
-                            IdGokart = new Guid("9d259bac-b818-473d-a439-6ff2a93a793e"),
+                            IdGokart = new Guid("b03788d9-d865-44fe-8f72-59dc2c648852"),
                             AdditionalNote = "Tourist, needs track explanation.",
                             HorsePower = 12,
                             IsRiding = true,
                             Number = 12,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3830),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4800),
                             RideTime = 60
                         },
                         new
                         {
-                            IdGokart = new Guid("224b2f6f-b6c0-4629-853f-e53f2e49f54d"),
+                            IdGokart = new Guid("01dc0632-c97a-4249-b3ff-ed4637222919"),
                             AdditionalNote = "Regular customer.",
                             HorsePower = 25,
                             IsRiding = true,
                             Number = 13,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3830),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4800),
                             RideTime = 60
                         },
                         new
                         {
-                            IdGokart = new Guid("4854e3c4-46af-4387-8703-17b395d35cc5"),
+                            IdGokart = new Guid("a83ab242-9aef-4940-a2e6-98b4dbf5fb8b"),
                             AdditionalNote = "Special needs accommodation required.",
                             HorsePower = 7,
                             IsRiding = true,
                             Number = 14,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3840),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4810),
                             RideTime = 30
                         },
                         new
                         {
-                            IdGokart = new Guid("f0286eb5-cdf0-423a-9738-dafe8bd48262"),
+                            IdGokart = new Guid("c4870ffa-19b2-4aca-a620-5161b80c132c"),
                             AdditionalNote = "Photography permitted.",
                             HorsePower = 20,
-                            IsRiding = true,
+                            IsRiding = false,
                             Number = 15,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3840),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4810),
                             RideTime = 60
                         },
                         new
                         {
-                            IdGokart = new Guid("9f6daf0e-b364-410e-9ac5-e87b7dd3e4cf"),
+                            IdGokart = new Guid("96d4cc9c-c6e0-4240-9435-7a9e000013a1"),
                             AdditionalNote = "None.",
                             HorsePower = 14,
-                            IsRiding = true,
+                            IsRiding = false,
                             Number = 16,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3840),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4810),
                             RideTime = 30
                         },
                         new
                         {
-                            IdGokart = new Guid("0c749874-8608-46d6-8805-5c07571b1352"),
+                            IdGokart = new Guid("f1dbeca3-4299-4ac0-b6dd-5d838b732ba9"),
                             AdditionalNote = "VIP customer, priority service.",
                             HorsePower = 25,
-                            IsRiding = true,
+                            IsRiding = false,
                             Number = 17,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3850),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4810),
                             RideTime = 60
                         },
                         new
                         {
-                            IdGokart = new Guid("b6776a0f-11f1-477e-b86b-75e4470608fe"),
+                            IdGokart = new Guid("09907737-f00a-4a10-81dc-8122f53ffc80"),
                             AdditionalNote = "School field trip group.",
                             HorsePower = 16,
-                            IsRiding = true,
+                            IsRiding = false,
                             Number = 18,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3850),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4820),
                             RideTime = 30
                         },
                         new
                         {
-                            IdGokart = new Guid("543700ad-1fe6-4a0d-a072-a78d7295785c"),
+                            IdGokart = new Guid("18097301-6f94-4e93-9512-cbc44aa3de10"),
                             AdditionalNote = "Nervous rider, extra safety briefing.",
                             HorsePower = 9,
-                            IsRiding = true,
+                            IsRiding = false,
                             Number = 19,
-                            RideStartTime = new DateTime(2025, 11, 22, 9, 51, 54, 5, DateTimeKind.Utc).AddTicks(3850),
+                            RideStartTime = new DateTime(2025, 11, 25, 0, 17, 49, 442, DateTimeKind.Utc).AddTicks(4820),
                             RideTime = 30
                         });
                 });

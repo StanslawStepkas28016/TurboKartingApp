@@ -6,15 +6,21 @@ namespace GokartsApp.Application.Abstractions;
 public interface IGokartRepository
 {
     Task<Gokart> AddGokartAsync(
-        Gokart gokart,
+        Gokart Gokart,
         CancellationToken cancellationToken
     );
 
-    Task<PagedListDto<GokartDto>> GetGokartsPagedAsync(
+    Task<PagedListDto<GokartDto>> GetGokartsPagedForDashboardAsync(
         int page,
         int pageSize,
         bool sortByIsRiding,
         string? searchTerm,
+        CancellationToken cancellationToken
+    );
+
+    Task<PagedListDto<GokartDto>> GetGokartsPagedForClientUiAsync(
+        int page,
+        int pageSize,
         CancellationToken cancellationToken
     );
 

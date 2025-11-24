@@ -41,7 +41,7 @@ public class GokartRepository : IGokartRepository
         return entityEntry.Entity;
     }
 
-    public async Task<PagedListDto<GokartDto>> GetGokartsPagedAsync(
+    public async Task<PagedListDto<GokartDto>> GetGokartsPagedForDashboardAsync(
         int page,
         int pageSize,
         bool sortByIsRiding,
@@ -49,11 +49,11 @@ public class GokartRepository : IGokartRepository
         CancellationToken cancellationToken
     )
     {
-        IQueryable<GokartDto> gokartsQueryable;
+        IQueryable<GokartDto> queryable;
 
         if (!string.IsNullOrEmpty(searchTerm))
         {
-            gokartsQueryable = _gokartsDbContext
+            queryable = _gokartsDbContext
                 .Gokarts
                 .Where
                 (g => EF
@@ -76,7 +76,7 @@ public class GokartRepository : IGokartRepository
         }
         else
         {
-            gokartsQueryable = _gokartsDbContext
+            queryable = _gokartsDbContext
                 .Gokarts
                 .Select
                 (g => new GokartDto
@@ -96,16 +96,45 @@ public class GokartRepository : IGokartRepository
         // Adjust sorting.
         if (sortByIsRiding)
         {
-            gokartsQueryable = gokartsQueryable
-                .OrderByDescending(g => g.IsRiding);
+            queryable = queryable
+                .OrderByDescending(g => g.IsRiding)
+                .ThenBy(g => g.Number);
         }
         else
         {
-            gokartsQueryable = gokartsQueryable
-                .OrderBy(g => g.IsRiding);
+            queryable = queryable
+                .OrderBy(g => g.IsRiding)
+                .ThenBy(g => g.Number);
         }
 
-        return await PagedListDtoExtension.ToPagedListAsync(gokartsQueryable, page, pageSize, cancellationToken);
+        return await PagedListDtoExtension.ToPagedListAsync(queryable, page, pageSize, cancellationToken);
+    }
+
+    public async Task<PagedListDto<GokartDto>> GetGokartsPagedForClientUiAsync(
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken
+    )
+    {
+        IQueryable<GokartDto> queryable = _gokartsDbContext
+            .Gokarts
+            .Where(g => g.IsRiding)
+            .Select
+            (g => new GokartDto
+                {
+                    IdGokart = g.IdGokart,
+                    Number = g.Number,
+                    HorsePower = g.HorsePower,
+                    RideTime = g.RideTime,
+                    RideStartTime = g.RideStartTime,
+                    IsRiding = g.IsRiding,
+                    AdditionalNote = g.AdditionalNote
+                }
+            )
+            .OrderBy(g => g.Number)
+            .AsQueryable();
+
+        return await PagedListDtoExtension.ToPagedListAsync(queryable, page, pageSize, cancellationToken);
     }
 
     public async Task<bool> DoesGokartExistByIdGokartAsync(
@@ -155,8 +184,10 @@ public class GokartRepository : IGokartRepository
     {
         return await _gokartsDbContext
             .Gokarts
-            .Where(g => !g.IsRiding)
-            .Select(g => g.Number)
+            .GroupBy(g => g.Number)
+            .Where(group => group.All(g => !g.IsRiding))
+            .OrderBy(group => group.Key)
+            .Select(group => group.Key)
             .ToListAsync(cancellationToken);
     }
 }

@@ -1,15 +1,15 @@
 using AutoMapper;
 using GokartsApp.Application.CQRS.Queries.GetAvailableGokarts;
 
-namespace GokartsApp.Contracts.Queries.GetAvailableGokarts;
+namespace GokartsApp.Contracts.Queries.GetAvailableGokartNumbers;
 
 public class GetAvailableGokartsProfile : Profile
 {
     public GetAvailableGokartsProfile()
     {
-        CreateMap<GetAvailableGokartsRequest, GetAvailableGokartsQuery>();
+        CreateMap<GetAvailableGokartNumbersRequest, GetAvailableGokartNumbersQuery>();
 
-        CreateMap<List<int>, GetAvailableGokartsQueryResult>()
+        CreateMap<List<int>, GetAvailableGokartNumbersQueryResult>()
             .ForMember
             (
                 dest => dest.GokartNumbersList,
@@ -21,6 +21,6 @@ public class GetAvailableGokartsProfile : Profile
                 )
             );
 
-        CreateMap<GetAvailableGokartsQueryResult, GetAvailableGokartsResponse>();
+        CreateMap<GetAvailableGokartNumbersQueryResult, GetAvailableGokartNumbersResponse>();
     }
 }

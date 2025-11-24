@@ -1,6 +1,6 @@
 namespace GokartsApp.Application.CQRS.Queries.GetAvailableGokarts;
 
-public class GetAvailableGokartsQueryResult
+public class GetAvailableGokartNumbersQueryResult
 {
     public List<int> GokartNumbersList { get; set; }
 }

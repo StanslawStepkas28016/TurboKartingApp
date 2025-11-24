@@ -7,16 +7,16 @@ using Microsoft.Extensions.Logging;
 
 namespace GokartsApp.Application.CQRS.Queries.GetAvailableGokarts;
 
-public class GetAvailableGokartsQueryHandler : IRequestHandler<GetAvailableGokartsQuery, GetAvailableGokartsQueryResult>
+public class GetAvailableGokartsQueryHandler : IRequestHandler<GetAvailableGokartNumbersQuery, GetAvailableGokartNumbersQueryResult>
 {
     private readonly ILogger<GetAvailableGokartsQueryHandler> _logger;
-    private readonly IValidator<GetAvailableGokartsQuery> _inputValidator;
+    private readonly IValidator<GetAvailableGokartNumbersQuery> _inputValidator;
     private readonly IGokartRepository _gokartRepository;
     private readonly IMapper _mapper;
 
     public GetAvailableGokartsQueryHandler(
         ILogger<GetAvailableGokartsQueryHandler> logger,
-        IValidator<GetAvailableGokartsQuery> inputValidator,
+        IValidator<GetAvailableGokartNumbersQuery> inputValidator,
         IGokartRepository gokartRepository,
         IMapper mapper
     )
@@ -27,14 +27,14 @@ public class GetAvailableGokartsQueryHandler : IRequestHandler<GetAvailableGokar
         _mapper = mapper;
     }
 
-    public async Task<GetAvailableGokartsQueryResult> Handle(
-        GetAvailableGokartsQuery getAvailableGokartsQuery,
+    public async Task<GetAvailableGokartNumbersQueryResult> Handle(
+        GetAvailableGokartNumbersQuery getAvailableGokartNumbersQuery,
         CancellationToken cancellationToken
     )
     {
         // Validate the input.
         ValidationResult inputValidationResult = await _inputValidator.ValidateAsync
-            (getAvailableGokartsQuery, cancellationToken);
+            (getAvailableGokartNumbersQuery, cancellationToken);
 
         if (!inputValidationResult.IsValid)
         {
@@ -43,7 +43,7 @@ public class GetAvailableGokartsQueryHandler : IRequestHandler<GetAvailableGokar
                 "Error from Class {ClassName}, Method {MethodName}: Input validation failed, data provided {@DataProvided}. {Errors}",
                 nameof(GetAvailableGokartsQueryHandler),
                 nameof(Handle),
-                getAvailableGokartsQuery,
+                getAvailableGokartNumbersQuery,
                 inputValidationResult.Errors.FirstOrDefault()!.ErrorMessage
             );
 
@@ -55,7 +55,7 @@ public class GetAvailableGokartsQueryHandler : IRequestHandler<GetAvailableGokar
             .GetAvailableGokartNumbersList(cancellationToken);
 
         // Map to result.
-        GetAvailableGokartsQueryResult result = _mapper.Map<List<int>, GetAvailableGokartsQueryResult>
+        GetAvailableGokartNumbersQueryResult result = _mapper.Map<List<int>, GetAvailableGokartNumbersQueryResult>
             (gokartNumbersList);
 
         return result;

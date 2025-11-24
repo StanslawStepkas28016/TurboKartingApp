@@ -43,6 +43,12 @@ public class GokartsDbContext : DbContext
         Gokart g18 = Gokart.Create(18, 16, RideTimes.HalfHour, "School field trip group.");
         Gokart g19 = Gokart.Create(19, 9, RideTimes.HalfHour, "Nervous rider, extra safety briefing.");
 
+        g15.SetIsRiding(false);
+        g16.SetIsRiding(false);
+        g17.SetIsRiding(false);
+        g18.SetIsRiding(false);
+        g19.SetIsRiding(false);
+
         modelBuilder
             .Entity<Gokart>()
             .HasData(g1, g2, g3, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g15, g16, g17, g18, g19);

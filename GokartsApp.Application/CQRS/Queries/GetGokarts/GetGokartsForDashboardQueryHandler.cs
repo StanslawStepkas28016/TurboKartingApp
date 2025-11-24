@@ -8,16 +8,16 @@ using Microsoft.Extensions.Logging;
 
 namespace GokartsApp.Application.CQRS.Queries.GetGokarts;
 
-public class GetGokartsQueryHandler : IRequestHandler<GetGokartsQuery, GetGokartsQueryResult>
+public class GetGokartsForDashboardQueryHandler : IRequestHandler<GetGokartsForDashboardQuery, GetGokartsForDashboardQueryResult>
 {
-    private readonly ILogger<GetGokartsQueryHandler> _logger;
-    private readonly IValidator<GetGokartsQuery> _inputValidator;
+    private readonly ILogger<GetGokartsForDashboardQueryHandler> _logger;
+    private readonly IValidator<GetGokartsForDashboardQuery> _inputValidator;
     private readonly IGokartRepository _gokartRepository;
     private readonly IMapper _mapper;
 
-    public GetGokartsQueryHandler(
-        ILogger<GetGokartsQueryHandler> logger,
-        IValidator<GetGokartsQuery> inputValidator,
+    public GetGokartsForDashboardQueryHandler(
+        ILogger<GetGokartsForDashboardQueryHandler> logger,
+        IValidator<GetGokartsForDashboardQuery> inputValidator,
         IGokartRepository gokartRepository,
         IMapper mapper
     )
@@ -28,23 +28,23 @@ public class GetGokartsQueryHandler : IRequestHandler<GetGokartsQuery, GetGokart
         _mapper = mapper;
     }
 
-    public async Task<GetGokartsQueryResult> Handle(
-        GetGokartsQuery getGokartsQuery,
+    public async Task<GetGokartsForDashboardQueryResult> Handle(
+        GetGokartsForDashboardQuery getGokartsForDashboardQuery,
         CancellationToken cancellationToken
     )
     {
         // Validate the input.
         ValidationResult inputValidationResult = await _inputValidator
-            .ValidateAsync(getGokartsQuery, cancellationToken);
+            .ValidateAsync(getGokartsForDashboardQuery, cancellationToken);
 
         if (!inputValidationResult.IsValid)
         {
             _logger.LogError
             (
                 "Error from Class {ClassName}, Method {MethodName}: Input validation failed, data provided {@DataProvided}. {Errors}",
-                nameof(GetGokartsQueryHandler),
+                nameof(GetGokartsForDashboardQueryHandler),
                 nameof(Handle),
-                getGokartsQuery,
+                getGokartsForDashboardQuery,
                 inputValidationResult.Errors.FirstOrDefault()!.ErrorMessage
             );
 
@@ -52,17 +52,17 @@ public class GetGokartsQueryHandler : IRequestHandler<GetGokartsQuery, GetGokart
         }
 
         // Get paged data.
-        PagedListDto<GokartDto> gokartsPaged = await _gokartRepository.GetGokartsPagedAsync
+        PagedListDto<GokartDto> gokartsPaged = await _gokartRepository.GetGokartsPagedForDashboardAsync
         (
-            getGokartsQuery.Page,
-            getGokartsQuery.PageSize,
-            getGokartsQuery.SortByIsRiding,
-            getGokartsQuery.SearchTerm,
+            getGokartsForDashboardQuery.Page,
+            getGokartsForDashboardQuery.PageSize,
+            getGokartsForDashboardQuery.SortByIsRiding,
+            getGokartsForDashboardQuery.SearchTerm,
             cancellationToken
         );
 
         // Map to result.
-        GetGokartsQueryResult result = _mapper.Map<PagedListDto<GokartDto>, GetGokartsQueryResult>(gokartsPaged);
+        GetGokartsForDashboardQueryResult result = _mapper.Map<PagedListDto<GokartDto>, GetGokartsForDashboardQueryResult>(gokartsPaged);
 
         return result;
     }

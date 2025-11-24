@@ -2,9 +2,9 @@ using FluentValidation;
 
 namespace GokartsApp.Application.CQRS.Queries.GetGokarts;
 
-public class GetGokartsQueryValidator : AbstractValidator<GetGokartsQuery>
+public class GetGokartsForDashboardQueryValidator : AbstractValidator<GetGokartsForDashboardQuery>
 {
-    public GetGokartsQueryValidator()
+    public GetGokartsForDashboardQueryValidator()
     {
         RuleFor(q => q.Page)
             .Must(q => q >= 1)
