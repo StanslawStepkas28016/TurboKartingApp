@@ -15,15 +15,15 @@ namespace TurboKartingApp.Controllers;
 
 [ApiController]
 [Route("api/gokarts")]
-public class GokartController : ControllerBase
+public class GokartsController : ControllerBase
 {
-    private readonly ILogger<GokartController> _logger;
+    private readonly ILogger<GokartsController> _logger;
     private readonly IMapper _mapper;
     private readonly ISender _sender;
     private readonly IHubContext<TurboKartingAppHub> _hubContext;
 
-    public GokartController(
-        ILogger<GokartController> logger,
+    public GokartsController(
+        ILogger<GokartsController> logger,
         IMapper mapper,
         ISender sender,
         IHubContext<TurboKartingAppHub> hubContext

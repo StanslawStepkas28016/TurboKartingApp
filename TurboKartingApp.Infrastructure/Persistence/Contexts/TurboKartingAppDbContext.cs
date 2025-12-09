@@ -47,7 +47,7 @@ public class TurboKartingAppDbContext : DbContext
         (
             2,
             15,
-            "All good.",
+            "Good tires.",
             gsAvailable.IdGokartStatus
         );
 
@@ -63,13 +63,61 @@ public class TurboKartingAppDbContext : DbContext
         (
             4,
             25,
-            "All good.",
+            "Broken gearbox.",
+            gsAtService.IdGokartStatus
+        );
+
+        Gokart g5 = Gokart.Create
+        (
+            5,
+            13,
+            "Will need repairs soon.",
+            gsAvailable.IdGokartStatus
+        );
+
+        Gokart g6 = Gokart.Create
+        (
+            6,
+            25,
+            "Everything good.",
+            gsAvailable.IdGokartStatus
+        );
+
+        Gokart g7 = Gokart.Create
+        (
+            7,
+            13,
+            "Bumper fixed recently, otherwise good.",
+            gsAvailable.IdGokartStatus
+        );
+
+        Gokart g8 = Gokart.Create
+        (
+            8,
+            13,
+            "None.",
+            gsAvailable.IdGokartStatus
+        );
+
+        Gokart g9 = Gokart.Create
+        (
+            9,
+            13,
+            "None.",
+            gsAvailable.IdGokartStatus
+        );
+
+        Gokart g10 = Gokart.Create
+        (
+            10,
+            13,
+            "New gokart from factory.",
             gsAvailable.IdGokartStatus
         );
 
         modelBuilder
             .Entity<Gokart>()
-            .HasData(g1, g2, g3, g4);
+            .HasData(g1, g2, g3, g4, g5, g6, g7, g8, g9, g10);
 
         // Seed rides statues.
         RideStatus rsInProgress = RideStatus.Create(RideStatusNames.InProgress);
@@ -85,15 +133,17 @@ public class TurboKartingAppDbContext : DbContext
         (
             RideTimes.OneHour,
             new DateTime(2025, 11, 27, 12, 35, 0, DateTimeKind.Utc),
+            12,
             "Pay attention, reckless driver.",
             g1.IdGokart,
-            rsInProgress.IdRideStatus
+            rsFinished.IdRideStatus
         );
 
         Ride r2 = Ride.CreateWithDate
         (
             RideTimes.HalfHour,
             new DateTime(2025, 11, 27, 13, 45, 0, DateTimeKind.Utc),
+            15,
             "Old man driving.",
             g2.IdGokart,
             rsFinished.IdRideStatus
@@ -103,8 +153,9 @@ public class TurboKartingAppDbContext : DbContext
         (
             RideTimes.HalfHour,
             new DateTime(2025, 11, 27, 15, 22, 0, DateTimeKind.Utc),
+            17,
             "Kid driving.",
-            g2.IdGokart,
+            g3.IdGokart,
             rsFinished.IdRideStatus
         );
 
@@ -112,8 +163,9 @@ public class TurboKartingAppDbContext : DbContext
         (
             RideTimes.HalfHour,
             new DateTime(2025, 11, 27, 16, 33, 0, DateTimeKind.Utc),
+            11,
             "Pregnat women driving.",
-            g3.IdGokart,
+            g4.IdGokart,
             rsFinished.IdRideStatus
         );
 
@@ -121,13 +173,64 @@ public class TurboKartingAppDbContext : DbContext
         (
             RideTimes.HalfHour,
             new DateTime(2025, 11, 28, 23, 30, 0, DateTimeKind.Utc),
+            5,
             "None.",
-            g4.IdGokart,
+            g5.IdGokart,
+            rsFinished.IdRideStatus
+        );
+
+        Ride r6 = Ride.CreateWithDate
+        (
+            RideTimes.OneHour,
+            new DateTime(2025, 11, 27, 15, 33, 0, DateTimeKind.Utc),
+            7,
+            "None.",
+            g6.IdGokart,
+            rsFinished.IdRideStatus
+        );
+
+        Ride r7 = Ride.CreateWithDate
+        (
+            RideTimes.HalfHour,
+            new DateTime(2025, 11, 27, 13, 45, 0, DateTimeKind.Utc),
+            12,
+            "None.",
+            g7.IdGokart,
+            rsFinished.IdRideStatus
+        );
+
+        Ride r8 = Ride.CreateWithDate
+        (
+            RideTimes.HalfHour,
+            new DateTime(2025, 11, 27, 15, 22, 0, DateTimeKind.Utc),
+            15,
+            "Reckless driver.",
+            g8.IdGokart,
+            rsFinished.IdRideStatus
+        );
+
+        Ride r9 = Ride.CreateWithDate
+        (
+            RideTimes.HalfHour,
+            new DateTime(2025, 11, 27, 16, 33, 0, DateTimeKind.Utc),
+            15,
+            "Destroyed barriers, reckless driver.",
+            g9.IdGokart,
+            rsFinished.IdRideStatus
+        );
+
+        Ride r10 = Ride.CreateWithDate
+        (
+            RideTimes.HalfHour,
+            new DateTime(2025, 11, 28, 23, 30, 0, DateTimeKind.Utc),
+            15,
+            "None.",
+            g10.IdGokart,
             rsFinished.IdRideStatus
         );
 
         modelBuilder
             .Entity<Ride>()
-            .HasData(r1, r2, r3, r4, r5);
+            .HasData(r1, r2, r3, r4, r5, r6, r7, r8, r9, r10);
     }
 }

@@ -112,6 +112,7 @@ public class AddRideCommandHandler : IRequestHandler<AddRideCommand, AddRideComm
         Ride ride = Ride.Create
         (
             (RideTimes)addRideCommand.RideTime,
+            addRideCommand.HorsePowerPerRide,
             addRideCommand.EmployeeNote,
             gokart.IdGokart,
             rideStatus.IdRideStatus

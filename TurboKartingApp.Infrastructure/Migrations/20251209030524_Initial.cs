@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace TurboKartingApp.Infrastructure.Persistence.Migrations
+namespace TurboKartingApp.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class Initial : Migration
@@ -65,6 +65,7 @@ namespace TurboKartingApp.Infrastructure.Persistence.Migrations
                     IdRide = table.Column<Guid>(type: "uuid", nullable: false),
                     RideTime = table.Column<int>(type: "integer", nullable: false),
                     RideStartTime = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
+                    HorsePowerPerRide = table.Column<int>(type: "integer", nullable: false),
                     EmployeeNote = table.Column<string>(type: "text", nullable: false),
                     IdGokart = table.Column<Guid>(type: "uuid", nullable: false),
                     IdRideStatus = table.Column<Guid>(type: "uuid", nullable: false)
@@ -91,8 +92,8 @@ namespace TurboKartingApp.Infrastructure.Persistence.Migrations
                 columns: new[] { "IdGokartStatus", "Name" },
                 values: new object[,]
                 {
-                    { new Guid("8f68d3bb-b035-432b-a764-5543d6ca86cd"), "At service" },
-                    { new Guid("d2201dfa-c798-4183-9c0f-842b45818587"), "Available" }
+                    { new Guid("f10676d9-c0b7-4a8e-8443-7f2908761d67"), "At service" },
+                    { new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"), "Available" }
                 });
 
             migrationBuilder.InsertData(
@@ -100,9 +101,9 @@ namespace TurboKartingApp.Infrastructure.Persistence.Migrations
                 columns: new[] { "IdRideStatus", "Name" },
                 values: new object[,]
                 {
-                    { new Guid("279f55fc-4a79-44af-beba-e0a264de6e1e"), "In progress" },
-                    { new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"), "Finished" },
-                    { new Guid("3ab8e956-5329-40af-b0f1-83c5b010e545"), "Waiting for finish" }
+                    { new Guid("0cada350-c11c-4016-a317-a4c08d6d6646"), "Waiting for finish" },
+                    { new Guid("18d40771-99ac-41b8-9943-c273fa0c0e20"), "In progress" },
+                    { new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), "Finished" }
                 });
 
             migrationBuilder.InsertData(
@@ -110,22 +111,33 @@ namespace TurboKartingApp.Infrastructure.Persistence.Migrations
                 columns: new[] { "IdGokart", "HorsePower", "IdGokartStatus", "MechanicalNote", "Number" },
                 values: new object[,]
                 {
-                    { new Guid("53a16437-11fc-4b8d-bb23-f0edb2e77b31"), 15, new Guid("d2201dfa-c798-4183-9c0f-842b45818587"), "All good.", 2 },
-                    { new Guid("565fc752-e930-417d-b242-30acb1ee3496"), 22, new Guid("d2201dfa-c798-4183-9c0f-842b45818587"), "Minor dents on the bumper, but works, might need repairs in the future.", 1 },
-                    { new Guid("710c286b-51a2-4c44-9a0a-57d6355187a6"), 25, new Guid("d2201dfa-c798-4183-9c0f-842b45818587"), "All good.", 4 },
-                    { new Guid("72289c38-26bf-4e35-8692-6b794fe617a2"), 10, new Guid("8f68d3bb-b035-432b-a764-5543d6ca86cd"), "Broken bumper.", 3 }
+                    { new Guid("31183006-9045-4e8e-82b2-e82556b51a39"), 15, new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"), "Good tires.", 2 },
+                    { new Guid("5744e180-5f52-4818-af69-37ea3548e4a0"), 13, new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"), "None.", 8 },
+                    { new Guid("86bbc4a1-ce83-43d1-91b7-1413759df01d"), 13, new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"), "Will need repairs soon.", 5 },
+                    { new Guid("951cd403-49ed-4782-99bc-d8ca6ca4dfe2"), 25, new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"), "Everything good.", 6 },
+                    { new Guid("97134e22-ce6a-4d98-bed8-b1d66a7cf13a"), 13, new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"), "None.", 9 },
+                    { new Guid("a866bedf-dadf-45e3-8840-36527cfe3075"), 10, new Guid("f10676d9-c0b7-4a8e-8443-7f2908761d67"), "Broken bumper.", 3 },
+                    { new Guid("ae60132e-d071-4215-8834-20c0d619ffa6"), 22, new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"), "Minor dents on the bumper, but works, might need repairs in the future.", 1 },
+                    { new Guid("dfb309df-a6f9-4db0-8733-5d0b5ab32c97"), 13, new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"), "New gokart from factory.", 10 },
+                    { new Guid("f181ccea-7930-4e24-9c68-00555fe428a2"), 13, new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"), "Bumper fixed recently, otherwise good.", 7 },
+                    { new Guid("f55f5797-f1f9-4d5b-b63f-06ffc94075e4"), 25, new Guid("f10676d9-c0b7-4a8e-8443-7f2908761d67"), "Broken gearbox.", 4 }
                 });
 
             migrationBuilder.InsertData(
                 table: "Ride",
-                columns: new[] { "IdRide", "EmployeeNote", "IdGokart", "IdRideStatus", "RideStartTime", "RideTime" },
+                columns: new[] { "IdRide", "EmployeeNote", "HorsePowerPerRide", "IdGokart", "IdRideStatus", "RideStartTime", "RideTime" },
                 values: new object[,]
                 {
-                    { new Guid("096cd31e-72c7-4987-b998-77e132fca9d8"), "Pregnat women driving.", new Guid("72289c38-26bf-4e35-8692-6b794fe617a2"), new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"), new DateTime(2025, 11, 27, 16, 33, 0, 0, DateTimeKind.Utc), 30 },
-                    { new Guid("284d4490-9082-4092-a1af-f83c85398acc"), "Pay attention, reckless driver.", new Guid("565fc752-e930-417d-b242-30acb1ee3496"), new Guid("279f55fc-4a79-44af-beba-e0a264de6e1e"), new DateTime(2025, 11, 27, 12, 35, 0, 0, DateTimeKind.Utc), 60 },
-                    { new Guid("75237fb5-e39d-4e3f-8b52-6b405ff833e0"), "None.", new Guid("710c286b-51a2-4c44-9a0a-57d6355187a6"), new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"), new DateTime(2025, 11, 28, 23, 30, 0, 0, DateTimeKind.Utc), 30 },
-                    { new Guid("a08735f6-622c-4b8d-bf7d-8bc7fb3331eb"), "Kid driving.", new Guid("53a16437-11fc-4b8d-bb23-f0edb2e77b31"), new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"), new DateTime(2025, 11, 27, 15, 22, 0, 0, DateTimeKind.Utc), 30 },
-                    { new Guid("aaa6472b-10ec-4316-8a0f-aa72c8623392"), "Old man driving.", new Guid("53a16437-11fc-4b8d-bb23-f0edb2e77b31"), new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"), new DateTime(2025, 11, 27, 13, 45, 0, 0, DateTimeKind.Utc), 30 }
+                    { new Guid("3fa4f076-c208-480b-bb11-0d963dc65a2d"), "Old man driving.", 15, new Guid("31183006-9045-4e8e-82b2-e82556b51a39"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 27, 13, 45, 0, 0, DateTimeKind.Utc), 30 },
+                    { new Guid("46a53ba8-f388-491d-9648-cee3e7a6c913"), "None.", 5, new Guid("86bbc4a1-ce83-43d1-91b7-1413759df01d"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 28, 23, 30, 0, 0, DateTimeKind.Utc), 30 },
+                    { new Guid("47fb3282-14c8-47bb-8454-ca82ae52b3aa"), "Destroyed barriers, reckless driver.", 15, new Guid("97134e22-ce6a-4d98-bed8-b1d66a7cf13a"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 27, 16, 33, 0, 0, DateTimeKind.Utc), 30 },
+                    { new Guid("5331f501-a850-4986-9891-718c8b14ec26"), "None.", 15, new Guid("dfb309df-a6f9-4db0-8733-5d0b5ab32c97"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 28, 23, 30, 0, 0, DateTimeKind.Utc), 30 },
+                    { new Guid("5fadcc80-7f07-4c27-ab2a-00d960ae26dd"), "Pregnat women driving.", 11, new Guid("f55f5797-f1f9-4d5b-b63f-06ffc94075e4"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 27, 16, 33, 0, 0, DateTimeKind.Utc), 30 },
+                    { new Guid("6240df94-ef10-41d3-8dda-4fce139c4bf4"), "Kid driving.", 17, new Guid("a866bedf-dadf-45e3-8840-36527cfe3075"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 27, 15, 22, 0, 0, DateTimeKind.Utc), 30 },
+                    { new Guid("6ddacb5f-26c4-4ef1-aad3-eb8c7c31562c"), "Pay attention, reckless driver.", 12, new Guid("ae60132e-d071-4215-8834-20c0d619ffa6"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 27, 12, 35, 0, 0, DateTimeKind.Utc), 60 },
+                    { new Guid("b5d7eb40-4882-45cf-8605-b5aa0eaf1584"), "Reckless driver.", 15, new Guid("5744e180-5f52-4818-af69-37ea3548e4a0"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 27, 15, 22, 0, 0, DateTimeKind.Utc), 30 },
+                    { new Guid("e128d154-272c-4cab-8ebf-5b04655eda97"), "None.", 7, new Guid("951cd403-49ed-4782-99bc-d8ca6ca4dfe2"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 27, 15, 33, 0, 0, DateTimeKind.Utc), 60 },
+                    { new Guid("e459c4af-a9e4-4ce6-a7e7-c65daf216809"), "None.", 12, new Guid("f181ccea-7930-4e24-9c68-00555fe428a2"), new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"), new DateTime(2025, 11, 27, 13, 45, 0, 0, DateTimeKind.Utc), 30 }
                 });
 
             migrationBuilder.CreateIndex(

@@ -22,9 +22,13 @@ public class RideEfConfig : IEntityTypeConfiguration<Ride>
             .IsRequired();
 
         builder
+            .Property(r => r.HorsePowerPerRide)
+            .IsRequired();
+
+        builder
             .Property(r => r.EmployeeNote)
             .IsRequired();
-        
+
         builder
             .HasIndex(g => new { EmployeeNoteIndex = g.EmployeeNote })
             .HasMethod("GIN")

@@ -19,15 +19,15 @@ namespace TurboKartingApp.Controllers;
 
 [ApiController]
 [Route("api/rides")]
-public class RideController : ControllerBase
+public class RidesController : ControllerBase
 {
-    private readonly ILogger<RideController> _logger;
+    private readonly ILogger<RidesController> _logger;
     private readonly IMapper _mapper;
     private readonly ISender _sender;
     private readonly IHubContext<TurboKartingAppHub> _hubContext;
 
-    public RideController(
-        ILogger<RideController> logger,
+    public RidesController(
+        ILogger<RidesController> logger,
         IMapper mapper,
         ISender sender,
         IHubContext<TurboKartingAppHub> hubContext
@@ -74,7 +74,7 @@ public class RideController : ControllerBase
         return Ok(response);
     }
 
-    // [Authorize]
+    [Authorize]
     [HttpGet("dashboard")]
     public async Task<IActionResult> GetRidesForDashboard(
         [FromQuery] GetRidesForDashboardRequest getRidesForDashboardRequest,
@@ -122,10 +122,16 @@ public class RideController : ControllerBase
         // Map to response.
         ChangeRideDataResponse response = _mapper.Map<ChangeRideDataCommandResult, ChangeRideDataResponse>(result);
 
+        // Send message to clients.
+        await _hubContext
+            .Clients
+            .All
+            .SendAsync("ReceiveRideModified", "Gokart ride has been modified or removed.", cancellationToken);
+
         return Ok(response);
     }
 
-    // [Authorize]
+    [Authorize]
     [HttpGet("non-riding")]
     public async Task<IActionResult> GetNonRidingGokarts(
         [FromQuery] GetNonRidingGokartsRequest getNonRidingGokartsRequest,

@@ -2,21 +2,18 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using TurboKartingApp.Infrastructure.Persistence.Contexts;
 
 #nullable disable
 
-namespace TurboKartingApp.Infrastructure.Persistence.Migrations
+namespace TurboKartingApp.Infrastructure.Migrations
 {
     [DbContext(typeof(TurboKartingAppDbContext))]
-    [Migration("20251201014525_Initial")]
-    partial class Initial
+    partial class TurboKartingAppDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -58,35 +55,83 @@ namespace TurboKartingApp.Infrastructure.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            IdGokart = new Guid("565fc752-e930-417d-b242-30acb1ee3496"),
+                            IdGokart = new Guid("ae60132e-d071-4215-8834-20c0d619ffa6"),
                             HorsePower = 22,
-                            IdGokartStatus = new Guid("d2201dfa-c798-4183-9c0f-842b45818587"),
+                            IdGokartStatus = new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"),
                             MechanicalNote = "Minor dents on the bumper, but works, might need repairs in the future.",
                             Number = 1
                         },
                         new
                         {
-                            IdGokart = new Guid("53a16437-11fc-4b8d-bb23-f0edb2e77b31"),
+                            IdGokart = new Guid("31183006-9045-4e8e-82b2-e82556b51a39"),
                             HorsePower = 15,
-                            IdGokartStatus = new Guid("d2201dfa-c798-4183-9c0f-842b45818587"),
-                            MechanicalNote = "All good.",
+                            IdGokartStatus = new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"),
+                            MechanicalNote = "Good tires.",
                             Number = 2
                         },
                         new
                         {
-                            IdGokart = new Guid("72289c38-26bf-4e35-8692-6b794fe617a2"),
+                            IdGokart = new Guid("a866bedf-dadf-45e3-8840-36527cfe3075"),
                             HorsePower = 10,
-                            IdGokartStatus = new Guid("8f68d3bb-b035-432b-a764-5543d6ca86cd"),
+                            IdGokartStatus = new Guid("f10676d9-c0b7-4a8e-8443-7f2908761d67"),
                             MechanicalNote = "Broken bumper.",
                             Number = 3
                         },
                         new
                         {
-                            IdGokart = new Guid("710c286b-51a2-4c44-9a0a-57d6355187a6"),
+                            IdGokart = new Guid("f55f5797-f1f9-4d5b-b63f-06ffc94075e4"),
                             HorsePower = 25,
-                            IdGokartStatus = new Guid("d2201dfa-c798-4183-9c0f-842b45818587"),
-                            MechanicalNote = "All good.",
+                            IdGokartStatus = new Guid("f10676d9-c0b7-4a8e-8443-7f2908761d67"),
+                            MechanicalNote = "Broken gearbox.",
                             Number = 4
+                        },
+                        new
+                        {
+                            IdGokart = new Guid("86bbc4a1-ce83-43d1-91b7-1413759df01d"),
+                            HorsePower = 13,
+                            IdGokartStatus = new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"),
+                            MechanicalNote = "Will need repairs soon.",
+                            Number = 5
+                        },
+                        new
+                        {
+                            IdGokart = new Guid("951cd403-49ed-4782-99bc-d8ca6ca4dfe2"),
+                            HorsePower = 25,
+                            IdGokartStatus = new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"),
+                            MechanicalNote = "Everything good.",
+                            Number = 6
+                        },
+                        new
+                        {
+                            IdGokart = new Guid("f181ccea-7930-4e24-9c68-00555fe428a2"),
+                            HorsePower = 13,
+                            IdGokartStatus = new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"),
+                            MechanicalNote = "Bumper fixed recently, otherwise good.",
+                            Number = 7
+                        },
+                        new
+                        {
+                            IdGokart = new Guid("5744e180-5f52-4818-af69-37ea3548e4a0"),
+                            HorsePower = 13,
+                            IdGokartStatus = new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"),
+                            MechanicalNote = "None.",
+                            Number = 8
+                        },
+                        new
+                        {
+                            IdGokart = new Guid("97134e22-ce6a-4d98-bed8-b1d66a7cf13a"),
+                            HorsePower = 13,
+                            IdGokartStatus = new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"),
+                            MechanicalNote = "None.",
+                            Number = 9
+                        },
+                        new
+                        {
+                            IdGokart = new Guid("dfb309df-a6f9-4db0-8733-5d0b5ab32c97"),
+                            HorsePower = 13,
+                            IdGokartStatus = new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"),
+                            MechanicalNote = "New gokart from factory.",
+                            Number = 10
                         });
                 });
 
@@ -107,12 +152,12 @@ namespace TurboKartingApp.Infrastructure.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            IdGokartStatus = new Guid("8f68d3bb-b035-432b-a764-5543d6ca86cd"),
+                            IdGokartStatus = new Guid("f10676d9-c0b7-4a8e-8443-7f2908761d67"),
                             Name = "At service"
                         },
                         new
                         {
-                            IdGokartStatus = new Guid("d2201dfa-c798-4183-9c0f-842b45818587"),
+                            IdGokartStatus = new Guid("fbe9747a-beb3-42f7-89c3-e17624e74e61"),
                             Name = "Available"
                         });
                 });
@@ -126,6 +171,9 @@ namespace TurboKartingApp.Infrastructure.Persistence.Migrations
                     b.Property<string>("EmployeeNote")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int>("HorsePowerPerRide")
+                        .HasColumnType("integer");
 
                     b.Property<Guid>("IdGokart")
                         .HasColumnType("uuid");
@@ -155,46 +203,101 @@ namespace TurboKartingApp.Infrastructure.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            IdRide = new Guid("284d4490-9082-4092-a1af-f83c85398acc"),
+                            IdRide = new Guid("6ddacb5f-26c4-4ef1-aad3-eb8c7c31562c"),
                             EmployeeNote = "Pay attention, reckless driver.",
-                            IdGokart = new Guid("565fc752-e930-417d-b242-30acb1ee3496"),
-                            IdRideStatus = new Guid("279f55fc-4a79-44af-beba-e0a264de6e1e"),
+                            HorsePowerPerRide = 12,
+                            IdGokart = new Guid("ae60132e-d071-4215-8834-20c0d619ffa6"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
                             RideStartTime = new DateTime(2025, 11, 27, 12, 35, 0, 0, DateTimeKind.Utc),
                             RideTime = 60
                         },
                         new
                         {
-                            IdRide = new Guid("aaa6472b-10ec-4316-8a0f-aa72c8623392"),
+                            IdRide = new Guid("3fa4f076-c208-480b-bb11-0d963dc65a2d"),
                             EmployeeNote = "Old man driving.",
-                            IdGokart = new Guid("53a16437-11fc-4b8d-bb23-f0edb2e77b31"),
-                            IdRideStatus = new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"),
+                            HorsePowerPerRide = 15,
+                            IdGokart = new Guid("31183006-9045-4e8e-82b2-e82556b51a39"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
                             RideStartTime = new DateTime(2025, 11, 27, 13, 45, 0, 0, DateTimeKind.Utc),
                             RideTime = 30
                         },
                         new
                         {
-                            IdRide = new Guid("a08735f6-622c-4b8d-bf7d-8bc7fb3331eb"),
+                            IdRide = new Guid("6240df94-ef10-41d3-8dda-4fce139c4bf4"),
                             EmployeeNote = "Kid driving.",
-                            IdGokart = new Guid("53a16437-11fc-4b8d-bb23-f0edb2e77b31"),
-                            IdRideStatus = new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"),
+                            HorsePowerPerRide = 17,
+                            IdGokart = new Guid("a866bedf-dadf-45e3-8840-36527cfe3075"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
                             RideStartTime = new DateTime(2025, 11, 27, 15, 22, 0, 0, DateTimeKind.Utc),
                             RideTime = 30
                         },
                         new
                         {
-                            IdRide = new Guid("096cd31e-72c7-4987-b998-77e132fca9d8"),
+                            IdRide = new Guid("5fadcc80-7f07-4c27-ab2a-00d960ae26dd"),
                             EmployeeNote = "Pregnat women driving.",
-                            IdGokart = new Guid("72289c38-26bf-4e35-8692-6b794fe617a2"),
-                            IdRideStatus = new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"),
+                            HorsePowerPerRide = 11,
+                            IdGokart = new Guid("f55f5797-f1f9-4d5b-b63f-06ffc94075e4"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
                             RideStartTime = new DateTime(2025, 11, 27, 16, 33, 0, 0, DateTimeKind.Utc),
                             RideTime = 30
                         },
                         new
                         {
-                            IdRide = new Guid("75237fb5-e39d-4e3f-8b52-6b405ff833e0"),
+                            IdRide = new Guid("46a53ba8-f388-491d-9648-cee3e7a6c913"),
                             EmployeeNote = "None.",
-                            IdGokart = new Guid("710c286b-51a2-4c44-9a0a-57d6355187a6"),
-                            IdRideStatus = new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"),
+                            HorsePowerPerRide = 5,
+                            IdGokart = new Guid("86bbc4a1-ce83-43d1-91b7-1413759df01d"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
+                            RideStartTime = new DateTime(2025, 11, 28, 23, 30, 0, 0, DateTimeKind.Utc),
+                            RideTime = 30
+                        },
+                        new
+                        {
+                            IdRide = new Guid("e128d154-272c-4cab-8ebf-5b04655eda97"),
+                            EmployeeNote = "None.",
+                            HorsePowerPerRide = 7,
+                            IdGokart = new Guid("951cd403-49ed-4782-99bc-d8ca6ca4dfe2"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
+                            RideStartTime = new DateTime(2025, 11, 27, 15, 33, 0, 0, DateTimeKind.Utc),
+                            RideTime = 60
+                        },
+                        new
+                        {
+                            IdRide = new Guid("e459c4af-a9e4-4ce6-a7e7-c65daf216809"),
+                            EmployeeNote = "None.",
+                            HorsePowerPerRide = 12,
+                            IdGokart = new Guid("f181ccea-7930-4e24-9c68-00555fe428a2"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
+                            RideStartTime = new DateTime(2025, 11, 27, 13, 45, 0, 0, DateTimeKind.Utc),
+                            RideTime = 30
+                        },
+                        new
+                        {
+                            IdRide = new Guid("b5d7eb40-4882-45cf-8605-b5aa0eaf1584"),
+                            EmployeeNote = "Reckless driver.",
+                            HorsePowerPerRide = 15,
+                            IdGokart = new Guid("5744e180-5f52-4818-af69-37ea3548e4a0"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
+                            RideStartTime = new DateTime(2025, 11, 27, 15, 22, 0, 0, DateTimeKind.Utc),
+                            RideTime = 30
+                        },
+                        new
+                        {
+                            IdRide = new Guid("47fb3282-14c8-47bb-8454-ca82ae52b3aa"),
+                            EmployeeNote = "Destroyed barriers, reckless driver.",
+                            HorsePowerPerRide = 15,
+                            IdGokart = new Guid("97134e22-ce6a-4d98-bed8-b1d66a7cf13a"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
+                            RideStartTime = new DateTime(2025, 11, 27, 16, 33, 0, 0, DateTimeKind.Utc),
+                            RideTime = 30
+                        },
+                        new
+                        {
+                            IdRide = new Guid("5331f501-a850-4986-9891-718c8b14ec26"),
+                            EmployeeNote = "None.",
+                            HorsePowerPerRide = 15,
+                            IdGokart = new Guid("dfb309df-a6f9-4db0-8733-5d0b5ab32c97"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
                             RideStartTime = new DateTime(2025, 11, 28, 23, 30, 0, 0, DateTimeKind.Utc),
                             RideTime = 30
                         });
@@ -217,17 +320,17 @@ namespace TurboKartingApp.Infrastructure.Persistence.Migrations
                     b.HasData(
                         new
                         {
-                            IdRideStatus = new Guid("279f55fc-4a79-44af-beba-e0a264de6e1e"),
+                            IdRideStatus = new Guid("18d40771-99ac-41b8-9943-c273fa0c0e20"),
                             Name = "In progress"
                         },
                         new
                         {
-                            IdRideStatus = new Guid("3ab8e956-5329-40af-b0f1-83c5b010e545"),
+                            IdRideStatus = new Guid("0cada350-c11c-4016-a317-a4c08d6d6646"),
                             Name = "Waiting for finish"
                         },
                         new
                         {
-                            IdRideStatus = new Guid("38eb7ef1-3cf7-4bba-8ed9-9bc4d87fc3f5"),
+                            IdRideStatus = new Guid("6d7ae285-a83f-4ca8-ba86-b7c19b51f9f4"),
                             Name = "Finished"
                         });
                 });

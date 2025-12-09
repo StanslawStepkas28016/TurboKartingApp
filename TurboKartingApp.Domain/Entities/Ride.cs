@@ -8,6 +8,7 @@ public class Ride
     public Guid IdRide { get; private set; }
     public RideTimes RideTime { get; private set; }
     public DateTime RideStartTime { get; private set; }
+    public int HorsePowerPerRide { get; set; }
     public string EmployeeNote { get; private set; }
 
     // Navigation properties.
@@ -20,7 +21,8 @@ public class Ride
     // Factory methods.
     public static Ride Create(
         RideTimes rideTime,
-        string rideNote,
+        int horsePowerPerRide,
+        string employeeNote,
         Guid idGokart,
         Guid idRideStatus
     )
@@ -30,7 +32,8 @@ public class Ride
             IdRide = Guid.NewGuid(),
             RideTime = rideTime,
             RideStartTime = DateTime.UtcNow,
-            EmployeeNote = rideNote,
+            HorsePowerPerRide = horsePowerPerRide,
+            EmployeeNote = employeeNote,
             IdGokart = idGokart,
             IdRideStatus = idRideStatus
         };
@@ -39,7 +42,8 @@ public class Ride
     public static Ride CreateWithDate(
         RideTimes rideTime,
         DateTime rideStartTime,
-        string rideNote,
+        int horsePowerPerRide,
+        string employeeNote,
         Guid idGokart,
         Guid idRideStatus
     )
@@ -49,7 +53,8 @@ public class Ride
             IdRide = Guid.NewGuid(),
             RideTime = rideTime,
             RideStartTime = rideStartTime,
-            EmployeeNote = rideNote,
+            HorsePowerPerRide = horsePowerPerRide,
+            EmployeeNote = employeeNote,
             IdGokart = idGokart,
             IdRideStatus = idRideStatus
         };

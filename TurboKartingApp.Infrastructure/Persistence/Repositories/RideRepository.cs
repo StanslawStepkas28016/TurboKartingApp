@@ -30,7 +30,8 @@ public class RideRepository : IRideRepository
             .Where
             (r =>
                 r.IdGokart == idGokart &&
-                r.RideStartTime.AddMinutes((int)r.RideTime) > DateTime.UtcNow
+                r.RideStartTime.AddMinutes((int)r.RideTime) > DateTime.UtcNow &&
+                r.RideStatus.Name != RideStatusNames.Finished
             )
             .AnyAsync(cancellationToken);
     }
@@ -111,7 +112,7 @@ public class RideRepository : IRideRepository
                         IdRide = r.IdRide,
                         IdGokart = r.IdGokart,
                         Number = r.Gokart.Number,
-                        HorsePower = r.Gokart.HorsePower,
+                        HorsePowerPerRide = r.HorsePowerPerRide,
                         EmployeeNote = r.EmployeeNote,
                         RideStartTime = r.RideStartTime,
                         RideTime = r.RideTime,
@@ -131,7 +132,7 @@ public class RideRepository : IRideRepository
                         IdRide = r.IdRide,
                         IdGokart = r.IdGokart,
                         Number = r.Gokart.Number,
-                        HorsePower = r.Gokart.HorsePower,
+                        HorsePowerPerRide = r.HorsePowerPerRide,
                         EmployeeNote = r.EmployeeNote,
                         RideStartTime = r.RideStartTime,
                         RideTime = r.RideTime,
@@ -174,22 +175,23 @@ public class RideRepository : IRideRepository
     )
     {
         return await _turboKartingAppDbContext
-            .Rides
+            .Gokarts
             .Where
-            (r => r.RideStatus.Name == RideStatusNames.Finished &&
-                  r.Gokart.GokartStatus.Name == GokartStatusNames.Available
+            (g =>
+                g.GokartStatus.Name == GokartStatusNames.Available &&
+                g.Rides.All(r => r.RideStatus.Name == RideStatusNames.Finished)
             )
             .Select
             (r => new GokartDto
                 {
                     IdGokart = r.IdGokart,
-                    Number = r.Gokart.Number,
-                    HorsePower = r.Gokart.HorsePower,
-                    GokartStatusName = r.Gokart.GokartStatus.Name,
-                    MechanicalNote = r.Gokart.MechanicalNote
+                    Number = r.Number,
+                    HorsePower = r.HorsePower,
+                    GokartStatusName = r.GokartStatus.Name,
+                    MechanicalNote = r.MechanicalNote
                 }
             )
-            .GroupBy(r => r.IdGokart)
+            .GroupBy(g => g.Number)
             .Select(group => group.First())
             .ToListAsync(cancellationToken);
     }
@@ -210,7 +212,7 @@ public class RideRepository : IRideRepository
                     IdRide = r.IdRide,
                     IdGokart = r.IdGokart,
                     Number = r.Gokart.Number,
-                    HorsePower = r.Gokart.HorsePower,
+                    HorsePowerPerRide = r.HorsePowerPerRide,
                     EmployeeNote = r.EmployeeNote,
                     RideStartTime = r.RideStartTime,
                     RideTime = r.RideTime,
