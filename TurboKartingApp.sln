@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TurboKartingApp.API", "TurboKartingApp.API\TurboKartingApp.API.csproj", "{64D190FF-CA20-4EF3-A9DE-55707B7F43CF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TurboKartingApp.Application", "TurboKartingApp.Application\TurboKartingApp.Application.csproj", "{8F3E1968-AE5F-4340-8B16-DDB6A70B215F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TurboKartingApp.Infrastructure", "TurboKartingApp.Infrastructure\TurboKartingApp.Infrastructure.csproj", "{4338AAD8-C6CE-4D1A-8D85-7B7EFDC7C663}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TurboKartingApp.Domain", "TurboKartingApp.Domain\TurboKartingApp.Domain.csproj", "{36594B71-9447-4ACA-B538-3192D10C3060}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{64D190FF-CA20-4EF3-A9DE-55707B7F43CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{64D190FF-CA20-4EF3-A9DE-55707B7F43CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{64D190FF-CA20-4EF3-A9DE-55707B7F43CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{64D190FF-CA20-4EF3-A9DE-55707B7F43CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8F3E1968-AE5F-4340-8B16-DDB6A70B215F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F3E1968-AE5F-4340-8B16-DDB6A70B215F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F3E1968-AE5F-4340-8B16-DDB6A70B215F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F3E1968-AE5F-4340-8B16-DDB6A70B215F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4338AAD8-C6CE-4D1A-8D85-7B7EFDC7C663}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4338AAD8-C6CE-4D1A-8D85-7B7EFDC7C663}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4338AAD8-C6CE-4D1A-8D85-7B7EFDC7C663}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4338AAD8-C6CE-4D1A-8D85-7B7EFDC7C663}.Release|Any CPU.Build.0 = Release|Any CPU
+		{36594B71-9447-4ACA-B538-3192D10C3060}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36594B71-9447-4ACA-B538-3192D10C3060}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36594B71-9447-4ACA-B538-3192D10C3060}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36594B71-9447-4ACA-B538-3192D10C3060}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

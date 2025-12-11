@@ -7,20 +7,20 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["GokartsApp.API/GokartsApp.API.csproj", "GokartsApp.API/"]
-COPY ["GokartsApp.Application/GokartsApp.Application.csproj", "GokartsApp.Application/"]
-COPY ["GokartsApp.Domain/GokartsApp.Domain.csproj", "GokartsApp.Domain/"]
-COPY ["GokartsApp.Infrastructure/GokartsApp.Infrastructure.csproj", "GokartsApp.Infrastructure/"]
-RUN dotnet restore "GokartsApp.API/GokartsApp.API.csproj"
+COPY ["TurboKartingApp.API/TurboKartingApp.API.csproj", "TurboKartingApp.API/"]
+COPY ["TurboKartingApp.Application/TurboKartingApp.Application.csproj", "TurboKartingApp.Application/"]
+COPY ["TurboKartingApp.Domain/TurboKartingApp.Domain.csproj", "TurboKartingApp.Domain/"]
+COPY ["TurboKartingApp.Infrastructure/TurboKartingApp.Infrastructure.csproj", "TurboKartingApp.Infrastructure/"]
+RUN dotnet restore "TurboKartingApp.API/TurboKartingApp.API.csproj"
 COPY . .
-WORKDIR "/src/GokartsApp.API"
-RUN dotnet build "./GokartsApp.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
+WORKDIR "/src/TurboKartingApp.API"
+RUN dotnet build "./TurboKartingApp.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./GokartsApp.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./TurboKartingApp.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "GokartsApp.API.dll"]
+ENTRYPOINT ["dotnet", "TurboKartingApp.API.dll"]
